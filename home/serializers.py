@@ -6,32 +6,32 @@ class RoleSerializer(serializers.ModelSerializer):
         model=RoleModel
         fields='__all__'
 
-class RegistrationSerializer(serializers.ModelSerializer):
+class RegistrationsSerializer(serializers.ModelSerializer):
     role=serializers.PrimaryKeyRelatedField(
         queryset=RoleModel.objects.all()
     )
     class Meta:
         model=UserModel
-        fields=['username','companyName','email','password','role']
-        extra_kwargs={'password':{'write_only':True}}
+        fields=['userName','companyName','email','password','role']
+        extra_kwargs={"password":{'write_only':True}}
 
     def create(self,validated_data):
         user=UserModel.objects.create_user(**validated_data)
         return user
-    
-class LoginSerializers(serializers.ModelSerializer):
-    email=serializers.EmailField(max_length=255)
+
+class LoginSerializer(serializers.ModelSerializer):
+    email=serializers.EmailField()
     class Meta:
         model=UserModel
         fields=['email','password']
 
-class AddBiddingSerializer(serializers.ModelSerializer):
-    dateOfBidding = serializers.DateField(format="%d/%m/%Y", read_only=True)
-    bidderId = serializers.PrimaryKeyRelatedField(read_only=True)
-
+class BiddingSerializer(serializers.ModelSerializer):
+    dateOfBidding=serializers.DateField(format='%d/%m/%y',read_only=True)
+    bidderId=serializers.PrimaryKeyRelatedField(read_only=True)
     class Meta:
         model=BiddingModel
-        fields = [
+        fields=[
+            'id',
             'biddingId',
             'projectName',
             'bidAmount',

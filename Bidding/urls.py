@@ -19,12 +19,13 @@ from django.urls import path
 from home.views import *
 
 urlpatterns = [
-    path('roleCreation/',AddingRoleView.as_view()),   #working
-    path('reg/',RegistrationView.as_view()),            #working
-    path('login/',LoginView.as_view()),     #working
-    path('addingBider/',AddingBidder.as_view()),    #working\
-    path('parialUpdate/<int:pk>/',UpdatingView.as_view()),  #working
-    path('deleteop/<int:pk>/',DeleteView.as_view()),    #working
-    path('listview/',ListView.as_view()),   #working
+    path('RoleView/',RoleView.as_view()),
+    path('RegistrationView/',RegistrationView.as_view()),
+    path('LoginView/',LoginView.as_view()),
+    path('AddBiddingView/',AddBiddingView.as_view()),
+    path('ListBiddingParam/',ListBiddingParam.as_view()),
+    path('UpdateStatusView/<int:id>/',UpdateStatusView.as_view()),
+    path('deleteOpView/<int:id>/',deleteOpView.as_view()),
+    path('allrecord/',TestinView.as_view()),
     path('admin/', admin.site.urls),
 ]
